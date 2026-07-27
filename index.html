@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SANDBOX OPS — FPS песочница</title>
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- Меню / блокировщик -->
+<div id="blocker">
+  <div id="menu">
+    <h1>SANDBOX OPS</h1>
+    <p class="sub">Отряд под вашим командованием · настоящая баллистика · сеть ПВО</p>
+    <div class="keys">
+      <div><b>WASD</b> движение</div>
+      <div><b>SHIFT</b> бег · <b>CTRL</b> присесть · <b>SPACE</b> прыжок</div>
+      <div><b>Мышь</b> — свободный обзор всегда, в том числе за рулём</div>
+      <div><b>ЛКМ</b> огонь · <b>R</b> перезарядка · <b>G</b> граната</div>
+      <div><b>1</b> AR-15 · <b>2</b> пистолет · <b>3</b> СВД · <b>4</b> ПЗРК</div>
+      <div><b>Q</b> рация — команды отряду (12 приказов)</div>
+      <div><b>E</b> сесть/выйти из техники · <b>V</b> вид от 1-го/3-го лица</div>
+      <div><b>F</b> торговец / залить топливо / ремонт</div>
+      <div><b>P</b> постобработка (Bloom + виньетка)</div>
+      <div><b>ESC</b> меню</div>
+    </div>
+    <p id="fxState" class="fxstate">POST FX: загрузка…</p>
+    <p class="start">Нажмите, чтобы начать</p>
+  </div>
+</div>
+
+<!-- Смерть -->
+<div id="deathScreen">
+  <div>
+    <h2>ВЫ ПОГИБЛИ</h2>
+    <p id="finalScore">СЧЁТ: 0</p>
+    <button id="respawnBtn">ВОЗРОДИТЬСЯ</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="hitmarker">✕</div>
+
+  <div id="topLeft">
+    <div id="status">Зона: База</div>
+    <div id="aiStats"></div>
+  </div>
+
+  <div id="killfeed"></div>
+  <canvas id="minimap" width="180" height="180"></canvas>
+
+  <div id="bottomLeft">
+    <div class="bar"><span class="lbl">HP</span><div class="barTrack"><div id="healthFill" class="barFill hp"></div></div></div>
+    <div class="bar"><span class="lbl">ST</span><div class="barTrack"><div id="staminaFill" class="barFill st"></div></div></div>
+    <div id="inventory"></div>
+  </div>
+
+  <div id="bottomRight">
+    <div id="scoreBox">ОЧКИ <span id="score">0</span></div>
+    <div id="weaponBox">
+      <div id="weaponName">AR-15</div>
+      <div id="ammo">30<span>/90</span></div>
+      <div id="grenadeBox">ГРАНАТЫ <span id="grenadeCount">3</span></div>
+    </div>
+  </div>
+
+  <div id="vehicleHud">
+    <div id="vehicleName">ТЕХНИКА</div>
+    <div class="bar"><span class="lbl">ТОП</span><div class="barTrack"><div id="fuelFill" class="barFill fuel"></div></div></div>
+    <div class="bar"><span class="lbl">КОР</span><div class="barTrack"><div id="hullFill" class="barFill hull"></div></div></div>
+  </div>
+
+  <div id="vehiclePrompt"></div>
+  <div id="toast"></div>
+
+  <!-- Отряд / радиоэфир / ПВО -->
+  <div id="squadPanel"></div>
+  <div id="radioLog"></div>
+  <div id="airPanel"></div>
+  <div id="ballPanel"></div>
+  <div id="lockIndicator"></div>
+
+  <!-- Радиоменю команд отряду -->
+  <div id="radioMenu">
+    <div class="radio-head">РАЦИЯ — КОМАНДЫ ОТРЯДУ</div>
+    <div id="radioList"></div>
+    <div class="radio-foot">Наведите на цель/здание и нажмите клавишу приказа · Q/ESC — закрыть</div>
+  </div>
+
+  <!-- Магазин торговца -->
+  <div id="shop">
+    <div class="shop-head">
+      <span>ТОРГОВЕЦ «СКЛАД»</span>
+      <span class="shop-score">ОЧКИ: <b id="shopScore">0</b></span>
+    </div>
+    <div id="shopList"></div>
+    <div id="shopMsg"></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

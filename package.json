@@ -1,0 +1,18 @@
+{
+  "name": "sandbox-ops",
+  "version": "4.1.0",
+  "private": true,
+  "description": "FPS-песочница на Three.js: отряд под командованием игрока, сеть ПВО, реальная баллистика",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["threejs", "fps", "sandbox", "ballistics", "sam", "webgl"],
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "npx --yes serve . -l 8080",
+    "check": "node scripts/check-syntax.mjs",
+    "lint": "npx --yes eslint js"
+  },
+  "devDependencies": {
+    "eslint": "^9.9.0"
+  }
+}
